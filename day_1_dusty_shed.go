@@ -10,13 +10,50 @@ func main() {
 	container_ids := read_input()
 	counts := build_number_hash(container_ids)
 	top_three := get_top_three(counts)
-	product := multiply(top_three[:])
-	fmt.Print(product)
+	top_three_product := multiply(top_three[:])
+	bottom_three := get_least_occuring_three(counts, top_three[0])
+	bottom_three_product := multiply(bottom_three[:])
+	fmt.Println(top_three_product)
+	fmt.Println(bottom_three_product)
 }
 
-func get_least_occuring_three(counts map[int]int) [3]int {
+func get_least_occuring_three(counts map[int]int, highest int) [3]int {
 	var bottom_three_arr [3]int
+	least_freq := highest
+	second_least_freq := highest
+	third_least_freq := highest
 
+	for item, freq := range counts {
+		if freq < least_freq {
+			bottom_three_arr[2] = bottom_three_arr[1]
+			bottom_three_arr[1] = bottom_three_arr[0]
+			bottom_three_arr[0] = item
+
+			least_freq = freq
+			second_least_freq = counts[bottom_three_arr[1]]
+			third_least_freq = counts[bottom_three_arr[2]]
+
+			continue
+		}
+
+		if freq < second_least_freq {
+			bottom_three_arr[2] = bottom_three_arr[1]
+			bottom_three_arr[1] = item
+
+			second_least_freq = freq
+			third_least_freq = counts[bottom_three_arr[2]]
+
+			continue
+		}
+
+		if freq < third_least_freq {
+			bottom_three_arr[2] = item
+
+			third_least_freq = bottom_three_arr[2]
+
+			continue
+		}
+	}
 	return bottom_three_arr
 }
 
