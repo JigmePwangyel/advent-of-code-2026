@@ -1,6 +1,6 @@
 // Get all the input and make it in an array
-// Loop each item. For each item add in a hash, where key is the item and value the occurance
-// From the final Hash sort based on hash values and return the top 3 keys
+// Loop each item. For each item add in a hash, where key is the item and value the frequency of its occurance
+// From the final Hash find the top 3 item and find their product
 
 package main
 
@@ -12,6 +12,12 @@ func main() {
 	top_three := get_top_three(counts)
 	product := multiply(top_three[:])
 	fmt.Print(product)
+}
+
+func get_least_occuring_three(counts map[int]int) [3]int {
+	var bottom_three_arr [3]int
+
+	return bottom_three_arr
 }
 
 func multiply(top_three []int) int {
