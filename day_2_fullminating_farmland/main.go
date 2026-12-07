@@ -31,9 +31,20 @@ var WAYPOINT_MAP = map[string]int{
 	"v": 5,
 }
 
+var PART_2_WAYPOINT_MAP = map[string]int{
+	"r": 0,
+	"v": 1,
+	"b": 2,
+	"g": 3,
+	"y": 4,
+	"o": 5,
+}
+
 func main() {
 	robot_program := get_input()
 	fmt.Println(find_distance((robot_program)))
+	sorted_robot_program := sort_robots_program(robot_program)
+	fmt.Println(find_distance((sorted_robot_program)))
 }
 
 func find_distance(robot_program string) int {
@@ -61,6 +72,30 @@ func find_distance(robot_program string) int {
 	}
 
 	return total_distance
+}
+
+// SORT least to highest based on the differnece between current value and any value in the program
+
+func sort_robots_program(robot_program string) string {
+	copy_program := []byte(robot_program)
+	lenght := len(robot_program)
+
+	for i := 0; i < lenght-1; i++ {
+		swapped := false
+
+		for j := 0; j < lenght-i-1; j++ {
+			if PART_2_WAYPOINT_MAP[string(copy_program[j])] > PART_2_WAYPOINT_MAP[string(copy_program[j+1])] {
+				swapped = true
+				temp := copy_program[j]
+				copy_program[j] = copy_program[j+1]
+				copy_program[j+1] = temp
+			}
+		}
+		if swapped == false {
+			break
+		}
+	}
+	return string(copy_program)
 }
 
 func get_input() string {
