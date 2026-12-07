@@ -75,6 +75,9 @@ func find_distance(robot_program string) int {
 }
 
 // SORT least to highest based on the differnece between current value and any value in the program
+// A robt always travel from r to v therefore we try to sort on this fact that r is the highest as it loops
+// v which is the second highest it can travel from r and b the third and so on
+// Bubble sorting the way out of this solution haha 🫧
 
 func sort_robots_program(robot_program string) string {
 	copy_program := []byte(robot_program)
